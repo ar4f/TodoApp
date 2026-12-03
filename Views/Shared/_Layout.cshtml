@@ -1,0 +1,21 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Список дел</title>
+    <link rel="stylesheet" href="~/style.css" />
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a asp-action="Index" class="@(action == "Index" ? "active" : "")">Мои дела</a>
+            <a asp-action="Trash" class="@(action == "Trash" ? "active" : "")">Корзина</a>
+        </nav>
+        @RenderBody()
+    </div>
+</body>
+</html>

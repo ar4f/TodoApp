@@ -1,0 +1,32 @@
+@model List<TodoItem>
+
+<h1>Мои дела</h1>
+
+<form asp-action="Add" method="post" class="add-form">
+    <input type="text" name="title" placeholder="Что нужно сделать?" required autofocus />
+    <button type="submit">Добавить</button>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="empty">Пока дел нет. Добавьте первое!</p>
+}
+
+<ul>
+    @foreach (var item in Model)
+    {
+        <li class="@(item.IsDone ? "done" : "")">
+            <form asp-action="Toggle" method="post">
+                <input type="hidden" name="id" value="@item.Id" />
+                <button type="submit" class="check">@(item.IsDone ? "✔" : "○")</button>
+            </form>
+
+            <span class="title">@item.Title</span>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@item.Id" />
+                <button type="submit" class="small danger">В корзину</button>
+            </form>
+        </li>
+    }
+</ul>
